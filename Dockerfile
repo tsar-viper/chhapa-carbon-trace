@@ -3,10 +3,9 @@ WORKDIR /app
 
 COPY pom.xml .
 COPY src ./src
-COPY mvnw* .mvn* ./
 
 RUN apt-get update && apt-get install -y --no-install-recommends maven && rm -rf /var/lib/apt/lists/*
-RUN if [ -f ./mvnw ]; then sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw clean package -DskipTests; else mvn clean package -DskipTests; fi
+RUN mvn clean package -DskipTests
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app
