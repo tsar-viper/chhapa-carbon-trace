@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:chhapadb;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+carbon:
+  factors:
+    kg-co2-per-kwh: 0.82
+    kg-co2-per-kg-wood: 1.55
+    kg-co2-per-kg-coal: 2.42
+    kg-co2-per-kg-diesel: 2.68
+    kg-co2-per-1000l-water: 0.45
+    water-liters-per-meter: 42.0
+
+llm:
+  api-key: ${GROQ_API_KEY:}
+  base-url: ${LLM_BASE_URL:https://api.groq.com/openai/v1/chat/completions}
+  model: ${LLM_MODEL:openai/gpt-oss-20b}

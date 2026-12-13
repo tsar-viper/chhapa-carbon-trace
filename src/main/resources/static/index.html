@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7a1f3d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <title>Chhapa Carbon Trace</title>
+  <style>
+    /* ============================================================
+       JAIPUR · GULABI SHAHAR THEME
+       Pink-city sandstone, jaali lattice, jharokha arches, gold trim
+       (design only: no markup, IDs, or logic were changed)
+       ============================================================ */
+    :root {
+      /* original variable names kept so nothing breaks */
+      --bg: #fde8dc;
+      --paper: #fff8f2;
+      --card: #ffffff;
+      --ink: #2e1520;
+      --muted: #6b4756;
+      --indigo: #7a1f3d;          /* deep maroon (was indigo) */
+      --indigo-soft: #fde7ee;
+      --geru: #b02e55;            /* rani pink (was geru) */
+      --ochre: #e0a030;           /* saffron gold */
+      --border: #e8c3b5;
+      /* new accents */
+      --gold: #d99a26;
+      --gold-soft: #fff1d0;
+      --peacock: #0f6e73;
+      --shadow: 0 10px 26px rgba(122, 31, 61, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Hind", system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      background-image:
+              url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='64'%20height='64'%20viewBox='0%200%2064%2064'%3E%3Cg%20fill='none'%20stroke='%23b02e55'%20stroke-opacity='.13'%20stroke-width='1.2'%3E%3Ccircle%20cx='32'%20cy='32'%20r='14'/%3E%3Ccircle%20cx='32'%20cy='0'%20r='14'/%3E%3Ccircle%20cx='32'%20cy='64'%20r='14'/%3E%3Ccircle%20cx='0'%20cy='32'%20r='14'/%3E%3Ccircle%20cx='64'%20cy='32'%20r='14'/%3E%3Cpath%20d='M32%2018L46%2032L32%2046L18%2032Z'/%3E%3C/g%3E%3Ccircle%20cx='32'%20cy='32'%20r='2'%20fill='%23e0a030'%20fill-opacity='.35'/%3E%3C/svg%3E"),
+              radial-gradient(ellipse at 50% -10%, rgba(255, 255, 255, 0.85), transparent 60%),
+              linear-gradient(180deg, #fdebe0 0%, #f9d2c2 55%, #f2b6a4 100%);
+      background-size: 64px 64px, 100% 100%, 100% 100%;
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 1.05rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body.font-lg { font-size: 1.3rem; }
+
+    /* Gold + maroon toran strip along the very top */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 10px;
+      z-index: 50;
+      background:
+              repeating-linear-gradient(90deg, var(--gold) 0 14px, var(--indigo) 14px 28px, var(--geru) 28px 42px);
+      box-shadow: 0 2px 8px rgba(122, 31, 61, 0.35);
+    }
+    /* Hawa Mahal / Amber skyline resting at the bottom */
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 150px;
+      z-index: 0;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='1200'%20height='180'%20viewBox='0%200%201200%20180'%3E%3Cg%20fill='%23b02e55'%20fill-opacity='.17'%3E%3Crect%20x='0'%20y='150'%20width='1200'%20height='30'/%3E%3Crect%20x='110'%20y='100'%20width='44'%20height='60'/%3E%3Crect%20x='106'%20y='92'%20width='52'%20height='8'/%3E%3Cpath%20d='M112%2092Q132.0%2052%20152%2092Z'/%3E%3Crect%20x='130.5'%20y='44'%20width='3'%20height='12'/%3E%3Crect%20x='280'%20y='100'%20width='38'%20height='60'/%3E%3Crect%20x='276'%20y='92'%20width='46'%20height='8'/%3E%3Cpath%20d='M282%2092Q299.0%2052%20316%2092Z'/%3E%3Crect%20x='297.5'%20y='44'%20width='3'%20height='12'/%3E%3Crect%20x='820'%20y='100'%20width='38'%20height='60'/%3E%3Crect%20x='816'%20y='92'%20width='46'%20height='8'/%3E%3Cpath%20d='M822%2092Q839.0%2052%20856%2092Z'/%3E%3Crect%20x='837.5'%20y='44'%20width='3'%20height='12'/%3E%3Crect%20x='1030'%20y='100'%20width='44'%20height='60'/%3E%3Crect%20x='1026'%20y='92'%20width='52'%20height='8'/%3E%3Cpath%20d='M1032%2092Q1052.0%2052%201072%2092Z'/%3E%3Crect%20x='1050.5'%20y='44'%20width='3'%20height='12'/%3E%3Crect%20x='500'%20y='120'%20width='200'%20height='60'/%3E%3Crect%20x='525'%20y='92'%20width='150'%20height='28'/%3E%3Crect%20x='550'%20y='66'%20width='100'%20height='26'/%3E%3Crect%20x='575'%20y='42'%20width='50'%20height='24'/%3E%3Cpath%20d='M573%2042Q600%204%20627%2042Z'/%3E%3Crect%20x='598'%20y='0'%20width='4'%20height='12'/%3E%3Cpath%20d='M520%20120Q540%2098%20560%20120ZM585%20120Q600%2094%20615%20120ZM640%20120Q660%2098%20680%20120Z'%20fill='%23fff'%20fill-opacity='.35'/%3E%3C/g%3E%3C/svg%3E") center bottom / 1200px 180px repeat-x;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.6rem 1.1rem 150px;
+    }
+
+    /* ---------- HEADER (jharokha-style) ---------- */
+    .top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #fffdf9, var(--paper));
+      border: 2px solid var(--gold);
+      border-radius: 26px 26px 18px 18px;
+      padding: 1.1rem 1.3rem 1.25rem;
+      box-shadow: var(--shadow), inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(217, 154, 38, 0.45);
+    }
+    /* hanging scalloped toran under the header */
+    .top::before {
+      content: "";
+      position: absolute;
+      left: 22px; right: 22px;
+      bottom: -13px;
+      height: 14px;
+      background:
+              radial-gradient(circle at 11px 0, var(--geru) 10px, transparent 11px) 0 0 / 22px 14px repeat-x;
+      filter: drop-shadow(0 2px 1px rgba(122, 31, 61, 0.25));
+    }
+    /* slowly turning mandala behind the title */
+    .top::after {
+      content: "";
+      position: absolute;
+      left: -6px; top: 50%;
+      width: 118px; height: 118px;
+      margin-top: -59px;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cg%20fill='none'%20stroke='%23b02e55'%20stroke-width='1.1'%3E%3Ccircle%20cx='50'%20cy='50'%20r='47'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='33'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='10'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%280%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%2845%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%2890%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%28135%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%28180%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%28225%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%28270%2050%2050%29'/%3E%3Cellipse%20cx='50'%20cy='22'%20rx='6'%20ry='16'%20transform='rotate%28315%2050%2050%29'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+      opacity: 0.2;
+      animation: mandala-turn 50s linear infinite;
+      pointer-events: none;
+    }
+    .top > * { position: relative; z-index: 1; }
+    .top > div:first-child { padding-left: 0.4rem; }
+    h1, h2, h3, h4 {
+      font-family: "Rozha One", "Hind", serif;
+      font-weight: 400;
+      color: var(--indigo);
+      line-height: 1.25;
+    }
+    #appTitle {
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      background: linear-gradient(90deg, var(--indigo), var(--geru) 60%, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.3px;
+    }
+    #appSub { font-weight: 500; letter-spacing: 0.2px; }
+
+    /* ---------- TABS (arched like jharokha windows) ---------- */
+    .nav { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.9rem; }
+    .nav button, .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      text-decoration: none;
+      padding: 0.6rem 1.15rem;
+      border-radius: 26px 26px 10px 10px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #fffaf4, #ffeadd);
+      color: var(--indigo);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(217, 154, 38, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
+    }
+    .nav button:hover, .nav a:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(217, 154, 38, 0.5); }
+    .nav button:active, .nav a:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(217, 154, 38, 0.5); }
+    .nav button.active {
+      background: linear-gradient(180deg, var(--geru), var(--indigo));
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: 0 4px 0 #4d1126;
+    }
+
+    /* ---------- CARDS ---------- */
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 2px solid rgba(217, 154, 38, 0.65);
+      outline: 2px dashed rgba(176, 46, 85, 0.22);
+      outline-offset: -8px;
+      border-radius: 20px;
+      padding: 1.5rem 1.35rem;
+      margin-top: 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    #view-guide, #view-results, #view-rules {
+      border-top: 8px solid var(--geru);
+      border-image: none;
+      animation: rise 0.45s ease both;
+    }
+    .card .card { box-shadow: 0 4px 12px rgba(122, 31, 61, 0.08); background: var(--paper); }
+    .card h2 { font-size: 1.55rem; margin-bottom: 0.4rem; }
+    .card h2::after {
+      content: "";
+      display: block;
+      width: 90px; height: 8px;
+      margin-top: 0.45rem;
+      background: radial-gradient(circle at 5px 4px, var(--gold) 3px, transparent 3.5px) 0 0 / 16px 8px repeat-x;
+    }
+    .card a { color: var(--geru); font-weight: 700; text-underline-offset: 3px; }
+    .card a:hover { color: var(--indigo); }
+
+    /* ---------- CHOICE BOXES (these get the rotate / tilt fun) ---------- */
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.9rem;
+      perspective: 900px;
+    }
+    .choice-btn {
+      position: relative;
+      min-height: 76px;
+      padding: 1.05rem 1rem;
+      border-radius: 18px 18px 14px 14px;
+      border: 2px solid var(--border);
+      background: linear-gradient(160deg, #fffdf9 0%, #ffeee4 100%);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      box-shadow: 0 6px 14px rgba(122, 31, 61, 0.12);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+      will-change: transform;
+    }
+    .choice-btn small { font-weight: 500; color: var(--muted); font-size: 0.88rem; }
+    .choice-btn:hover { border-color: var(--gold); box-shadow: 0 12px 24px rgba(122, 31, 61, 0.2); }
+    .choice-btn.selected {
+      border-color: var(--geru);
+      background: linear-gradient(160deg, #fff1f5, #ffd9e4);
+      box-shadow: inset 0 0 0 1px var(--geru), 0 10px 22px rgba(176, 46, 85, 0.22);
+    }
+    .choice-btn.selected::after {
+      content: "✓";
+      position: absolute;
+      top: -10px; right: -8px;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 30px;
+      text-align: center;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+    .choice-btn.spin { animation: flip 0.7s cubic-bezier(.3, .7, .3, 1); }
+    body.motion-off .choice-btn { transform: none !important; animation: none !important; }
+
+    /* ---------- BUTTONS (big, easy tap targets) ---------- */
+    .big-btn {
+      min-height: 54px;
+      padding: 0.85rem 1.5rem;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(180deg, #d1406a, var(--geru));
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #7a1f3d, 0 10px 18px rgba(122, 31, 61, 0.25);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .big-btn:hover { transform: translateY(-2px); }
+    .big-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #7a1f3d; }
+    .ghost-btn {
+      min-height: 50px;
+      padding: 0.7rem 1.1rem;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      background: #fffaf2;
+      color: var(--indigo);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(217, 154, 38, 0.5);
+      transition: transform 0.12s, background 0.2s;
+    }
+    .ghost-btn:hover { background: var(--gold-soft); transform: translateY(-2px); }
+    .ghost-btn:active { transform: translateY(2px); box-shadow: none; }
+    #btnMotion[aria-pressed="false"] { background: #efe3df; color: var(--muted); border-color: #cdb7ae; }
+    #btnMotion[aria-pressed="true"] #motionState { color: var(--peacock); }
+    #btnMotion[aria-pressed="true"]:not(:hover) { animation: pulse-ring 2.8s infinite; }
+
+    .row { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: center; margin-top: 1.1rem; }
+
+    /* ---------- PROGRESS (a camel walks along it) ---------- */
+    .progress {
+      position: relative;
+      height: 14px;
+      background: #f1ddd0;
+      border: 1.5px solid rgba(217, 154, 38, 0.6);
+      border-radius: 999px;
+      margin: 1.7rem 0 0.9rem;
+    }
+    .progress > div {
+      position: relative;
+      height: 100%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(115deg, var(--indigo) 0 12px, var(--geru) 12px 24px);
+      transition: width 0.45s ease;
+    }
+    .progress > div::after {
+      content: "🐪";
+      position: absolute;
+      right: -14px; top: -27px;
+      font-size: 1.6rem;
+      line-height: 1;
+      transform: scaleX(-1);
+      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.2));
+    }
+
+    /* ---------- LABELS, TAGS, STATUS ---------- */
+    .note-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7a3a05;
+      border: 1.5px solid rgba(217, 154, 38, 0.75);
+      font-size: 0.88rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .status-note {
+      margin-top: 0.6rem;
+      font-size: 0.95rem;
+      color: var(--indigo);
+      font-weight: 700;
+    }
+    #resumeBanner {
+      background: #e6f4f3;
+      border: 1.5px solid var(--peacock);
+      color: var(--peacock);
+      border-radius: 12px;
+      padding: 0.55rem 0.8rem;
+    }
+    .log-item {
+      padding: 0.7rem 0.9rem;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-left: 6px solid var(--geru);
+      margin-bottom: 0.55rem;
+    }
+    label { display: block; margin-top: 0.6rem; font-weight: 700; color: var(--indigo); }
+
+    /* ---------- FORM FIELDS ---------- */
+    input, select {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.75rem 0.85rem;
+      border-radius: 14px;
+      border: 2px solid #dcbfae;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 1.05rem;
+      margin-top: 0.4rem;
+    }
+    input[type="file"] { padding: 0.6rem; min-height: 0; background: #fffaf2; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.9rem;
+    }
+    #questionArea p { font-size: 1.15rem; margin: 0.4rem 0 0.2rem; }
+
+    /* ---------- FOCUS (clear for everyone) ---------- */
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 12px;
+    }
+    input:focus, select:focus { border-color: var(--geru); box-shadow: 0 0 0 4px rgba(176, 46, 85, 0.15); }
+
+    /* ---------- MOTION ---------- */
+    @keyframes mandala-turn { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes flip {
+      0%   { transform: rotateY(0deg) scale(1); }
+      45%  { transform: rotateY(180deg) scale(1.07); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 3px 0 rgba(217, 154, 38, 0.5), 0 0 0 0 rgba(15, 110, 115, 0.35); }
+      50%      { box-shadow: 0 3px 0 rgba(217, 154, 38, 0.5), 0 0 0 9px rgba(15, 110, 115, 0); }
+    }
+    body.motion-off .top::after,
+    body.motion-off #btnMotion { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .top::after, #view-guide, #view-results, #view-rules, #btnMotion { animation: none !important; }
+      .progress > div { transition: none; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding-left: 0.7rem; padding-right: 0.7rem; }
+      .card { padding: 1.2rem 1rem; }
+      .nav button, .nav a { flex: 1 1 100%; border-radius: 22px 22px 10px 10px; }
+      .top::after { width: 90px; height: 90px; margin-top: -45px; }
+    }
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="appTitle" style="margin:0;"></h1>
+      <small id="appSub" style="color:var(--muted);"></small>
+    </div>
+    <div class="row" style="margin-top:0;">
+      <select id="langSelect" style="width:auto;" onchange="applyLanguage()">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="mwr">मारवाड़ी</option>
+      </select>
+      <button class="ghost-btn" onclick="toggleTextSize()">A / A+</button>
+      <button class="ghost-btn" id="btnListen" onclick="speakCurrent()"></button>
+      <button class="ghost-btn" id="btnMotion" type="button" aria-pressed="true" title="Fun rotate / tilt effect">🌀 <span id="motionState">ON</span></button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button id="tabGuide" class="active" onclick="showTab('guide')"></button>
+    <button id="tabResults" onclick="showTab('results')"></button>
+    <button id="tabRules" onclick="showTab('rules')"></button>
+    <a id="linkChat" href="/chat.html" onclick="syncChatLink()"></a>
+  </div>
+
+  <!-- TAB 1: INTRO, CRAFT CHOICE & ONE-QUESTION-AT-A-TIME HISAAB -->
+  <div id="view-guide" class="card">
+    <span class="note-tag" id="badgeGuide"></span>
+    <h2 id="introHeading" style="margin-top:0.6rem;"></h2>
+    <p id="introText"></p>
+
+    <div class="choices">
+      <button class="choice-btn selected" id="craft-printing" onclick="selectCraft('Block Printing')">
+        <span id="craftPrintingTitle"></span><br/><small id="craftPrintingSub"></small>
+      </button>
+      <button class="choice-btn" id="craft-dyeing" onclick="selectCraft('Dyeing')">
+        <span id="craftDyeingTitle"></span><br/><small id="craftDyeingSub"></small>
+      </button>
+      <button class="choice-btn" id="craft-weaving" onclick="selectCraft('Weaving')">
+        <span id="craftWeavingTitle"></span><br/><small id="craftWeavingSub"></small>
+      </button>
+    </div>
+
+    <div class="card" style="background:var(--paper);">
+      <strong id="impactTitle"></strong>
+      <div class="choices">
+        <div class="choice-btn" id="impactWater"></div>
+        <div class="choice-btn" id="impactAir"></div>
+        <div class="choice-btn" id="impactWaste"></div>
+      </div>
+    </div>
+
+    <div class="card" id="hisaabBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="hisaabTitle"></strong>
+        <span id="stepLabel"></span>
+      </div>
+      <div class="progress"><div id="progressBar" style="width:14%;"></div></div>
+      <div id="questionArea"></div>
+      <div id="resumeBanner" class="status-note" style="display:none;"></div>
+      <div class="row">
+        <button class="ghost-btn" id="btnBack" onclick="prevStep()"></button>
+        <button class="big-btn" id="nextBtn" onclick="nextStep()"></button>
+        <button class="ghost-btn" id="btnSkip" onclick="skipStep()"></button>
+        <button class="ghost-btn" id="btnResume" onclick="resumeSaved()"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: RESULTS & IMPROVEMENT CARDS -->
+  <div id="view-results" class="card" style="display:none;">
+    <span class="note-tag" id="badgeEstimate"></span>
+    <h2 id="resultsHeading"></h2>
+    <div id="resultsContent"></div>
+    <h3 id="improveHeading"></h3>
+    <div class="choices" id="improveCards"></div>
+    <div id="recentLogs" style="margin-top:1rem;"></div>
+  </div>
+
+  <!-- TAB 3: RULES IN 3 PARTS & GET HELP -->
+  <div id="view-rules" class="card" style="display:none;">
+    <span class="note-tag" id="badgeRules"></span>
+    <h2 id="rulesHeading"></h2>
+    <div id="rulesContent"></div>
+  </div>
+</div>
+
+<script>
+  const I18N = {
+    en: {
+      htmlLang: "en",
+      title: "Chhapa Carbon Trace",
+      sub: "Simple workshop guide · Sanganer & Bagru",
+      listen: "🔊 Listen",
+      tabGuide: "1. Guide & Hisaab",
+      tabResults: "2. Results & Improve",
+      tabRules: "3. Rules & Help",
+      linkChat: "💬 AI Guide Chat",
+      badgeGuide: "Step-by-step friendly guide",
+      introHeading: "Start Your Workshop Check",
+      introText: "Pick your work, understand water, air, energy, and waste in plain words, or continue where you left off.",
+      craftPrintingTitle: "🖨️ Block Printing",
+      craftPrintingSub: "Sanganer / Bagru chhapai",
+      craftDyeingTitle: "🎨 Dyeing",
+      craftDyeingSub: "Natural & vat baths",
+      craftWeavingTitle: "🧵 Weaving",
+      craftWeavingSub: "Handloom & fabric prep",
+      impactTitle: "Understand Your Impact (Quick Picture Guide)",
+      impactWater: "💧 <strong>Water & Wastewater:</strong> Washing & dyeing use water; untreated run-off affects soil & drains.",
+      impactAir: "🔥 <strong>Air & Energy:</strong> Boilers, wood/fuel & power add emissions and heat.",
+      impactWaste: "♻️ <strong>Waste:</strong> Trim fabric scraps, ash & dye leftovers need safe handling.",
+      hisaabTitle: "Your Hisaab (1 Question Per Step)",
+      stepOf: (i, n) => `Step ${i} of ${n}`,
+      back: "← Back",
+      next: "Next →",
+      calcBtn: "Calculate Hisaab ✓",
+      skip: "Skip / Don't know",
+      resume: "Continue saved",
+      resumedMsg: "Resumed saved progress.",
+      noSavedMsg: "No saved progress found yet.",
+      billLbl: "Optional bill or record note (file name only)",
+      billSelected: (name) => `Attached note: ${name}`,
+      badgeEstimate: "Approximate estimate — not an official audit",
+      resultsHeading: "Your Environmental Results",
+      noResultYet: "Complete Your Hisaab or submit a batch to see estimated water, wastewater, energy, and CO2.",
+      improveHeading: "3 Practical Ways to Improve",
+      improves: [
+        "<strong>1. Reuse Rinse Water</strong><br/><small>Problem: Fresh water waste · Why: High draw per batch · What to do: Separate cleaner rinse water for pre-wash · Cost: Low</small>",
+        "<strong>2. Improve Heat & Fuel</strong><br/><small>Problem: Excess firewood/fuel smoke · Why: Wet wood or open flame · What to do: Dry fuel well & insulate vats · Cost: Low–Medium</small>",
+        "<strong>3. Sort Craft Waste</strong><br/><small>Problem: Mixed scraps & residue · Why: Harder recycling · What to do: Keep clean cloth cuttings separate · Cost: Low</small>"
+      ],
+      recentChecks: "Recent Saved Checks",
+      noRecentLogs: "No saved workshop checks yet.",
+      badgeRules: "Plain-language guidance · Applicability depends on scale & setup",
+      rulesHeading: "Rules & Guidance",
+      rulesHtml: `
+          <div class="card">
+            <strong>Water &amp; Wastewater (RSPCB / Discharge Basics)</strong>
+            <p><strong>What is it?</strong> Rules on how dyeing/washing water and effluents are handled.</p>
+            <p><strong>Why does it matter?</strong> Protects local wells, drains, and farming land in Jaipur clusters.</p>
+            <p><strong>What should I do?</strong> Avoid untreated discharge; check cluster ETP/soak-pit rules and keep basic water logs.</p>
+          </div>
+          <div class="card">
+            <strong>Air, Fuel &amp; Permissions (Consent &amp; RIPS 2024 Check)</strong>
+            <p><strong>What is it?</strong> Boiler/fuel smoke awareness, local consent requirements, and Rajasthan state scheme checks.</p>
+            <p><strong>Why does it matter?</strong> Keeps workshops safe from fines and helps spot eligibility for support schemes.</p>
+            <p><strong>What should I do?</strong> Keep workshop ID, power/fuel records, and check <a href="https://environment.rajasthan.gov.in/" target="_blank" rel="noopener">Rajasthan Environment / RSPCB</a> or <a href="/chat.html">ask the AI Guide</a>.</p>
+          </div>
+          <div class="card">
+            <strong>Get Help</strong>
+            <p>Need voice or step-by-step help? Open <a href="/chat.html">AI Guide Chat</a>, listen with the 🔊 button above, or reach out to local cluster facilitators.</p>
+          </div>`,
+      steps: [
+        { key: "waterSource", q: "1. Where does your water come from?", type: "select", opts: ["Borewell / Tanker", "Municipal / Riico", "Shared Cluster Supply", "Don't know"] },
+        { key: "fabricMeters", q: "2. How much fabric do you work on (meters) & workshop name?", type: "meters", lblCluster: "Cluster", lblDye: "Dye Type", lblWorkshop: "Workshop Name", lblMeters: "Fabric (meters)" },
+        { key: "electricityKwh", q: "3. About how much electricity do you use (kWh)?", type: "number", fallback: 25 },
+        { key: "fuel", q: "4. Do you use firewood, coal, diesel, or other fuel?", type: "fuel", lblWood: "Firewood (kg)", lblOther: "Other Fuel", lblOtherKg: "Other Fuel Amount (kg)" },
+        { key: "wastewaterLiters", q: "5. About how much wastewater is left (liters, 0 = auto-estimate)?", type: "number", fallback: 0 },
+        { key: "wastewaterFate", q: "6. What happens to wastewater after work?", type: "select", opts: ["Soak pit / ETP check", "Reused in process", "Drains outside", "Don't know"] },
+        { key: "wasteType", q: "7. What waste is left after production?", type: "select", opts: ["Fabric scraps & natural residue", "Dye & chemical containers", "Mixed workshop waste", "Don't know"] }
+      ],
+      resLabels: {
+        co2: "Estimated CO2",
+        water: "Water Used",
+        ww: "Wastewater",
+        pwr: "Electricity & Fuel",
+        rspcb: "RSPCB Check",
+        gi: "GI Tag",
+        rips: "RIPS 2024",
+        yes: "Eligible / Pass",
+        no: "Check / Review",
+        billPrefix: "Bill note",
+        summaryPrefix: "Guidance note",
+        summaryBody: (r) => `For ${r.fabricMeters || 0} m fabric in ${r.clusterName || "your cluster"} using ${r.dyeType || "selected dye"}, keep wastewater routed to ${r.wastewaterFate || "safe treatment"} and track monthly power and fuel usage.`
+      }
+    },
+
+    hi: {
+      htmlLang: "hi",
+      title: "छापा कार्बन ट्रेस",
+      sub: "आसान कार्यशाला गाइड · सांगानेर व बगरू",
+      listen: "🔊 सुनें",
+      tabGuide: "1. गाइड और हिसाब",
+      tabResults: "2. नतीजे और सुधार",
+      tabRules: "3. नियम और मदद",
+      linkChat: "💬 AI गाइड चैट",
+      badgeGuide: "एक-एक कदम आसान गाइड",
+      introHeading: "अपनी कार्यशाला की आसान शुरुआत करें",
+      introText: "अपना काम चुनें, पानी, हवा, ऊर्जा और कचरे को समझें, या जहाँ छोड़ा था वहीं से जारी रखें।",
+      craftPrintingTitle: "🖨️ ब्लॉक प्रिंटिंग",
+      craftPrintingSub: "सांगानेर / बगरू छपाई",
+      craftDyeingTitle: "🎨 रंगाई (Dyeing)",
+      craftDyeingSub: "प्राकृतिक व वॉट रंग",
+      craftWeavingTitle: "🧵 बुनाई (Weaving)",
+      craftWeavingSub: "हथकरघा व कपड़ा तैयारी",
+      impactTitle: "अपना प्रभाव समझें (आसान चित्र गाइड)",
+      impactWater: "💧 <strong>पानी और गंदा पानी:</strong> धुलाई व रंगाई में पानी लगता है; बिना उपचार बहाव मिट्टी व नालों को प्रभावित करता है।",
+      impactAir: "🔥 <strong>हवा और ऊर्जा:</strong> बॉयलर, लकड़ी/ईंधन और बिजली से धुआँ व कार्बन बढ़ता है।",
+      impactWaste: "♻️ <strong>कचरा:</strong> कतरन, राख और रंग अवशेष को सही तरीके से संभालना ज़रूरी है।",
+      hisaabTitle: "आपका हिसाब (हर कदम में 1 सवाल)",
+      stepOf: (i, n) => `कदम ${i} / ${n}`,
+      back: "← पीछे",
+      next: "आगे →",
+      calcBtn: "हिसाब निकालें ✓",
+      skip: "छोड़ें / पता नहीं",
+      resume: "सेव किया हुआ जारी रखें",
+      resumedMsg: "सेव की गई प्रगति खुल गई है।",
+      noSavedMsg: "अभी कोई सेव की गई प्रगति नहीं है।",
+      billLbl: "वैकल्पिक बिल या रिकॉर्ड नोट (केवल फ़ाइल का नाम)",
+      billSelected: (name) => `जुड़ा हुआ नोट: ${name}`,
+      badgeEstimate: "अनुमानित गणना — यह आधिकारिक ऑडिट नहीं है",
+      resultsHeading: "आपके पर्यावरण नतीजे",
+      noResultYet: "पानी, गंदे पानी, ऊर्जा और CO2 का अनुमान देखने के लिए हिसाब पूरा करें।",
+      improveHeading: "सुधार के 3 आसान तरीके",
+      improves: [
+        "<strong>1. धुलाई का पानी दोबारा इस्तेमाल करें</strong><br/><small>समस्या: ताज़ा पानी की खपत · कारण: हर बैच में पानी · क्या करें: साफ़ खंगाल पानी अलग रखें · लागत: कम</small>",
+        "<strong>2. ईंधन और ताप बेहतर करें</strong><br/><small>समस्या: ज़्यादा धुआँ/ईंधन · कारण: गीली लकड़ी या खुली आँच · क्या करें: लकड़ी सुखाएँ व कुंड ढकें · लागत: कम–मध्यम</small>",
+        "<strong>3. कचरा अलग-अलग छांटें</strong><br/><small>समस्या: मिला-जुला कचरा · कारण: रीसाइक्लिंग में कठिनाई · क्या करें: साफ़ कपड़ा कतरन अलग रखें · लागत: कम</small>"
+      ],
+      recentChecks: "हाल के सेव किए गए रिकॉर्ड",
+      noRecentLogs: "अभी तक कोई सेव किया गया हिसाब नहीं है।",
+      badgeRules: "सरल भाषा में मार्गदर्शन · नियम इकाई के आकार और व्यवस्था पर निर्भर करते हैं",
+      rulesHeading: "नियम और जानकारी",
+      rulesHtml: `
+          <div class="card">
+            <strong>पानी और गंदा पानी (RSPCB / निकासी नियम)</strong>
+            <p><strong>क्या है?</strong> रंगाई-धुलाई के पानी और अवशेष को संभालने से जुड़े नियम।</p>
+            <p><strong>क्यों ज़रूरी है?</strong> जयपुर के क्लस्टर में कुओं, नालों और खेती की ज़मीन को बचाने के लिए।</p>
+            <p><strong>क्या करें?</strong> बिना उपचार गंदा पानी न छोड़ें; क्लस्टर ETP/सोख गड्ढे के नियम देखें और पानी का हिसाब रखें।</p>
+          </div>
+          <div class="card">
+            <strong>हवा, ईंधन और अनुमतियाँ (Consent व RIPS 2024 जाँच)</strong>
+            <p><strong>क्या है?</strong> बॉयलर/ईंधन के धुएँ की जानकारी, स्थानीय अनुमतियाँ और राजस्थान योजना पात्रता।</p>
+            <p><strong>क्यों ज़रूरी है?</strong> जुर्माने से बचने और सरकारी योजनाओं का लाभ समझने के लिए।</p>
+            <p><strong>क्या करें?</strong> इकाई विवरण, बिजली/ईंधन रिकॉर्ड रखें और <a href="https://environment.rajasthan.gov.in/" target="_blank" rel="noopener">राजस्थान पर्यावरण / RSPCB</a> या <a href="/chat.html">AI गाइड</a> देखें।</p>
+          </div>
+          <div class="card">
+            <strong>मदद लें</strong>
+            <p>आवाज़ या आसान सहायता के लिए <a href="/chat.html">AI गाइड चैट</a> खोलें, ऊपर 🔊 बटन दबाएँ, या क्लस्टर सहायता से संपर्क करें।</p>
+          </div>`,
+      steps: [
+        { key: "waterSource", q: "1. आपके काम में पानी कहाँ से आता है?", type: "select", opts: ["बोरवेल / टैंकर", "नगर पालिका / रीको", "साझा क्लस्टर सप्लाई", "पता नहीं"] },
+        { key: "fabricMeters", q: "2. आप कितना कपड़ा (मीटर) तैयार करते हैं और कार्यशाला का नाम क्या है?", type: "meters", lblCluster: "क्लस्टर", lblDye: "रंग का प्रकार", lblWorkshop: "कार्यशाला का नाम", lblMeters: "कपड़ा (मीटर)" },
+        { key: "electricityKwh", q: "3. लगभग कितनी बिजली (यूनिट / kWh) लगती है?", type: "number", fallback: 25 },
+        { key: "fuel", q: "4. क्या आप लकड़ी, कोयला, डीज़ल या अन्य ईंधन इस्तेमाल करते हैं?", type: "fuel", lblWood: "जलाऊ लकड़ी (किलो)", lblOther: "अन्य ईंधन", lblOtherKg: "अन्य ईंधन मात्रा (किलो)" },
+        { key: "wastewaterLiters", q: "5. लगभग कितना गंदा पानी निकलता है (लीटर, 0 = अपने आप अनुमान)?", type: "number", fallback: 0 },
+        { key: "wastewaterFate", q: "6. काम के बाद गंदे पानी का क्या होता है?", type: "select", opts: ["सोख गड्ढा / ETP जाँच", "काम में दोबारा उपयोग", "बाहर नाली में जाता है", "पता नहीं"] },
+        { key: "wasteType", q: "7. काम के बाद किस तरह का कचरा बचता है?", type: "select", opts: ["कपड़े की कतरन व प्राकृतिक अवशेष", "रंग व केमिकल के डिब्बे", "मिला-जुला कचरा", "पता नहीं"] }
+      ],
+      resLabels: {
+        co2: "अनुमानित CO2",
+        water: "पानी खपत",
+        ww: "गंदा पानी",
+        pwr: "बिजली व ईंधन",
+        rspcb: "RSPCB जाँच",
+        gi: "GI टैग",
+        rips: "RIPS 2024",
+        yes: "पात्र / अनुकूल",
+        no: "जाँचें / सामान्य",
+        billPrefix: "बिल नोट",
+        summaryPrefix: "मार्गदर्शन नोट",
+        summaryBody: (r) => `${r.clusterName || "क्लस्टर"} में ${r.fabricMeters || 0} मीटर कपड़े और ${r.dyeType || "रंग"} के लिए गंदे पानी को ${r.wastewaterFate || "सुरक्षित व्यवस्था"} में रखें व बिजली-ईंधन का रिकॉर्ड बनाएँ।`
+      }
+    },
+
+    mwr: {
+      htmlLang: "hi",
+      title: "छापा कार्बन ट्रेस",
+      sub: "सोपी कारखाना गाइड · सांगानेर अर बगरू",
+      listen: "🔊 सुणो",
+      tabGuide: "1. गाइड अर हिसाब",
+      tabResults: "2. नतीजा अर सुधार",
+      tabRules: "3. नियम अर मदद",
+      linkChat: "💬 AI गाइड चैट",
+      badgeGuide: "एक-एक कदम सोपी गाइड",
+      introHeading: "आपणा काम री सोपी शुरुआत करो",
+      introText: "काम चुणो, पाणी, हवा, ऊर्जा अर कचरो समझो, या जठै छोड़्यो हो वठै सूं चालो।",
+      craftPrintingTitle: "🖨️ ब्लॉक प्रिंटिंग",
+      craftPrintingSub: "सांगानेर / बगरू छपाई",
+      craftDyeingTitle: "🎨 रंगाई",
+      craftDyeingSub: "देसी अर वॉट रंग",
+      craftWeavingTitle: "🧵 बुनाई",
+      craftWeavingSub: "हथकरघा अर कपड़ो",
+      impactTitle: "आपणो असर समझो (सोपी गाइड)",
+      impactWater: "💧 <strong>पाणी अर गंदो पाणी:</strong> धोवण अर रंगाई में पाणी लागै; बिना सफ़ाई पाणी धरती अर नाळा बिगाड़ै।",
+      impactAir: "🔥 <strong>हवा अर ऊर्जा:</strong> बॉयलर, लाकड़ी/बळण अर बिजली सूं धुंआ अर कार्बन बधै।",
+      impactWaste: "♻️ <strong>कचरो:</strong> कपड़ा री कतरण, राख अर रंग बचत सही संभालणी चाहिजै।",
+      hisaabTitle: "आपणो हिसाब (हर कदम में 1 सवाल)",
+      stepOf: (i, n) => `कदम ${i} / ${n}`,
+      back: "← पाछो",
+      next: "आगै →",
+      calcBtn: "हिसाब लगावो ✓",
+      skip: "छोड़ो / ठा कोनी",
+      resume: "सेव कर्यो चालो",
+      resumedMsg: "सेव कर्यो हिसाब खुल ग्यो।",
+      noSavedMsg: "अभी कोई सेव कर्यो हिसाब कोनी।",
+      billLbl: "वैकल्पिक बिल या कागज़ नोट (फक्त फ़ाइल रो नाम)",
+      billSelected: (name) => `जोड़्योड़ा नोट: ${name}`,
+      badgeEstimate: "अनुमानित हिसाब — ओ पक्को सरकारी ऑडिट कोनी",
+      resultsHeading: "आपणा पर्यावरण नतीजा",
+      noResultYet: "पाणी, गंदा पाणी, ऊर्जा अर CO2 रो अनुमान देखण सारू हिसाब पूरो करो।",
+      improveHeading: "सुधार रा 3 सोपा उपाय",
+      improves: [
+        "<strong>1. पाणी पाछो काम लो</strong><br/><small>बात: ताजा पाणी री खपत · कारण: हर बैच में पाणी · उपाय: साफ़ खंगाल पाणी अलग राखो · खरच: कम</small>",
+        "<strong>2. बळण अर ताप सुधारो</strong><br/><small>बात: बधतो धुंआ/बळण · कारण: गीली लाकड़ी या खुली आंच · उपाय: लाकड़ी सुखावो अर कुंड ढाँको · खरच: कम–मध्यम</small>",
+        "<strong>3. कचरो अलग राखो</strong><br/><small>बात: रळ्यो-मळ्यो कचरो · कारण: रीसाइक्लिंग में दिक्कत · उपाय: साफ़ कतरण अलग राखो · खरच: कम</small>"
+      ],
+      recentChecks: "ताजा सेव कर्या हिसाब",
+      noRecentLogs: "अभी तक कोई सेव कर्यो हिसाब कोनी।",
+      badgeRules: "सोपी भाषा में समझ · नियम कारखानों री स्थिति माथै निर्भर करै",
+      rulesHeading: "नियम अर जानकारी",
+      rulesHtml: `
+          <div class="card">
+            <strong>पाणी अर गंदो पाणी (RSPCB नियम)</strong>
+            <p><strong>काई है?</strong> रंगाई-धुलाई रा पाणी अर अवशेष संभालण रा नियम।</p>
+            <p><strong>क्यूं जरूरी है?</strong> जयपुर रा क्लस्टर में कुआं, नाळा अर खेत बचावण सारू।</p>
+            <p><strong>काई करणा चाहिजै?</strong> बिना सफ़ाई गंदो पाणी मत छोड़ो; ETP/सोख गड्ढा नियम देख्यो अर पाणी रो हिसाब राखो।</p>
+          </div>
+          <div class="card">
+            <strong>हवा, बळण अर मंजूरी (Consent अर RIPS 2024)</strong>
+            <p><strong>काई है?</strong> बॉयलर/बळण रा धुंआ री समझ, मंजूरी अर राजस्थान योजना री बात।</p>
+            <p><strong>क्यूं जरूरी है?</strong> जुर्माना सूं बचण अर योजनावां री जानकारी सारू।</p>
+            <p><strong>काई करणा चाहिजै?</strong> कारखानों रो हिसाब राखो अर <a href="https://environment.rajasthan.gov.in/" target="_blank" rel="noopener">राजस्थान पर्यावरण / RSPCB</a> या <a href="/chat.html">AI गाइड</a> देख्यो।</p>
+          </div>
+          <div class="card">
+            <strong>मदद ल्यो</strong>
+            <p>आवाज या सोपी मदद सारू <a href="/chat.html">AI गाइड चैट</a> खोलो, ऊपर 🔊 बटन दबावो, या मदद लेवो।</p>
+          </div>`,
+      steps: [
+        { key: "waterSource", q: "1. आपणा काम में पाणी कठै सूं आवै?", type: "select", opts: ["बोरवेल / टैंकर", "नगर पालिका / रीको", "साझा क्लस्टर पाणी", "ठा कोनी"] },
+        { key: "fabricMeters", q: "2. कत्तो कपड़ो (मीटर) तैयार करो अर कारखानों रो नाम काई है?", type: "meters", lblCluster: "क्लस्टर", lblDye: "रंग री किस्म", lblWorkshop: "कारखानों रो नाम", lblMeters: "कपड़ो (मीटर)" },
+        { key: "electricityKwh", q: "3. लगबग कत्ती बिजली (यूनिट) लागै?", type: "number", fallback: 25 },
+        { key: "fuel", q: "4. के आप लाकड़ी, कोयला, डीज़ल या दूजो बळण काम लो?", type: "fuel", lblWood: "जलाऊ लाकड़ी (किलो)", lblOther: "दूजो बळण", lblOtherKg: "दूजो बळण कत्तो (किलो)" },
+        { key: "wastewaterLiters", q: "5. लगबग कत्तो गंदो पाणी निकलै (लीटर, 0 = आपै अनुमान)?", type: "number", fallback: 0 },
+        { key: "wastewaterFate", q: "6. काम पछै गंदा पाणी रो काई हुवै?", type: "select", opts: ["सोख गड्ढा / ETP जाँच", "काम में पाछो काम आवै", "बारै नाळा में जावै", "ठा कोनी"] },
+        { key: "wasteType", q: "7. काम पछै कस्यो कचरो बचै?", type: "select", opts: ["कपड़ा री कतरण अर देसी अवशेष", "रंग अर केमिकल रा डिब्बा", "रळ्यो-मळ्यो कचरो", "ठा कोनी"] }
+      ],
+      resLabels: {
+        co2: "अनुमानित CO2",
+        water: "पाणी खपत",
+        ww: "गंदो पाणी",
+        pwr: "बिजली अर बळण",
+        rspcb: "RSPCB जाँच",
+        gi: "GI टैग",
+        rips: "RIPS 2024",
+        yes: "हकदार / ठीक",
+        no: "जाँचो / सामान्य",
+        billPrefix: "बिल नोट",
+        summaryPrefix: "मार्गदर्शन नोट",
+        summaryBody: (r) => `${r.clusterName || "क्लस्टर"} में ${r.fabricMeters || 0} मीटर कपड़ा अर ${r.dyeType || "रंग"} सारू गंदा पाणी ${r.wastewaterFate || "सही ठौड़"} राखो अर बिजली-बळण रो हिसाब राखो।`
+      }
+    }
+  };
+
+  const state = {
+    craft: "Block Printing",
+    step: 0,
+    clusterName: "Bagru",
+    workshopName: "Bagru Craft Unit",
+    dyeType: "Natural Indigo",
+    fabricMeters: 120,
+    waterSource: "Borewell / Tanker",
+    electricityKwh: 35,
+    firewoodKg: 20,
+    otherFuelType: "None",
+    otherFuelKg: 0,
+    wastewaterLiters: 0,
+    wastewaterFate: "Soak pit / ETP check",
+    wasteType: "Fabric scraps & natural residue",
+    billFileName: ""
+  };
+
+  function d() {
+    const lang = document.getElementById("langSelect").value;
+    localStorage.setItem("chhapa_lang", lang);
+    return I18N[lang] || I18N.en;
+  }
+
+  function syncChatLink() {
+    const lang = document.getElementById("langSelect").value;
+    document.getElementById("linkChat").href = `/chat.html?lang=${encodeURIComponent(lang)}`;
+  }
+
+  function applyLanguage() {
+    const t = d();
+    syncChatLink();
+    document.documentElement.lang = t.htmlLang;
+    document.getElementById("appTitle").textContent = t.title;
+    document.getElementById("appSub").textContent = t.sub;
+    document.getElementById("btnListen").textContent = t.listen;
+    document.getElementById("tabGuide").textContent = t.tabGuide;
+    document.getElementById("tabResults").textContent = t.tabResults;
+    document.getElementById("tabRules").textContent = t.tabRules;
+    document.getElementById("linkChat").textContent = t.linkChat;
+    document.getElementById("badgeGuide").textContent = t.badgeGuide;
+    document.getElementById("introHeading").textContent = t.introHeading;
+    document.getElementById("introText").textContent = t.introText;
+    document.getElementById("craftPrintingTitle").textContent = t.craftPrintingTitle;
+    document.getElementById("craftPrintingSub").textContent = t.craftPrintingSub;
+    document.getElementById("craftDyeingTitle").textContent = t.craftDyeingTitle;
+    document.getElementById("craftDyeingSub").textContent = t.craftDyeingSub;
+    document.getElementById("craftWeavingTitle").textContent = t.craftWeavingTitle;
+    document.getElementById("craftWeavingSub").textContent = t.craftWeavingSub;
+    document.getElementById("impactTitle").textContent = t.impactTitle;
+    document.getElementById("impactWater").innerHTML = t.impactWater;
+    document.getElementById("impactAir").innerHTML = t.impactAir;
+    document.getElementById("impactWaste").innerHTML = t.impactWaste;
+    document.getElementById("hisaabTitle").textContent = t.hisaabTitle;
+    document.getElementById("btnBack").textContent = t.back;
+    document.getElementById("btnSkip").textContent = t.skip;
+    document.getElementById("btnResume").textContent = t.resume;
+    document.getElementById("badgeEstimate").textContent = t.badgeEstimate;
+    document.getElementById("resultsHeading").textContent = t.resultsHeading;
+    document.getElementById("improveHeading").textContent = t.improveHeading;
+    document.getElementById("improveCards").innerHTML = t.improves.map(x => `<div class="choice-btn">${x}</div>`).join("");
+    document.getElementById("badgeRules").textContent = t.badgeRules;
+    document.getElementById("rulesHeading").textContent = t.rulesHeading;
+    document.getElementById("rulesContent").innerHTML = t.rulesHtml;
+
+    renderStep();
+    const saved = localStorage.getItem("chhapa_latest_result");
+    if (saved) {
+      renderResultBox(JSON.parse(saved));
+    } else {
+      document.getElementById("resultsContent").innerHTML = `<p>${t.noResultYet}</p>`;
+    }
+    if (document.getElementById("view-results").style.display !== "none") {
+      loadRecentLogs();
+    }
+  }
+
+  function saveProgress() {
+    localStorage.setItem("chhapa_guide_state", JSON.stringify(state));
+  }
+
+  function showBanner(text) {
+    const el = document.getElementById("resumeBanner");
+    el.textContent = text;
+    el.style.display = "block";
+  }
+
+  function resumeSaved() {
+    const raw = localStorage.getItem("chhapa_guide_state");
+    if (!raw) {
+      showBanner(d().noSavedMsg);
+      return;
+    }
+    Object.assign(state, JSON.parse(raw));
+    selectCraft(state.craft);
+    renderStep();
+    showBanner(d().resumedMsg);
+  }
+
+  function selectCraft(name) {
+    state.craft = name;
+    document.querySelectorAll(".choices .choice-btn[id^='craft-']").forEach(b => b.classList.remove("selected"));
+    const map = { "Block Printing": "craft-printing", "Dyeing": "craft-dyeing", "Weaving": "craft-weaving" };
+    if (map[name]) document.getElementById(map[name]).classList.add("selected");
+    saveProgress();
+  }
+
+  function showTab(tab) {
+    ["guide", "results", "rules"].forEach(t => {
+      document.getElementById("view-" + t).style.display = (t === tab) ? "block" : "none";
+      document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", t === tab);
+    });
+    if (tab === "results") loadRecentLogs();
+  }
+
+  function toggleTextSize() {
+    document.body.classList.toggle("font-lg");
+  }
+
+  function speakCurrent() {
+    if (!("speechSynthesis" in window)) return;
+    const q = d().steps[state.step].q;
+    const msg = new SpeechSynthesisUtterance(q);
+    msg.lang = document.getElementById("langSelect").value === "en" ? "en-IN" : "hi-IN";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(msg);
+  }
+
+  function handleBillPick(input) {
+    const file = input.files && input.files[0];
+    state.billFileName = file ? file.name : "";
+    saveProgress();
+    const noteEl = document.getElementById("billNoteDisplay");
+    if (noteEl) {
+      noteEl.textContent = state.billFileName ? d().billSelected(state.billFileName) : "";
+    }
+  }
+
+  function renderStep() {
+    const t = d();
+    const s = t.steps[state.step];
+    document.getElementById("stepLabel").textContent = t.stepOf(state.step + 1, t.steps.length);
+    document.getElementById("progressBar").style.width = `${((state.step + 1) / t.steps.length) * 100}%`;
+    document.getElementById("nextBtn").textContent = (state.step === t.steps.length - 1) ? t.calcBtn : t.next;
+
+    const area = document.getElementById("questionArea");
+    if (s.type === "select") {
+      const val = state[s.key];
+      area.innerHTML = `<p><strong>${s.q}</strong></p>
+          <select id="stepInput" onchange="state['${s.key}']=this.value;saveProgress();">
+            ${s.opts.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>`;
+    } else if (s.type === "meters") {
+      area.innerHTML = `<p><strong>${s.q}</strong></p>
+          <div class="grid-2">
+            <div><label>${s.lblCluster}</label><select onchange="state.clusterName=this.value;saveProgress();"><option value="Bagru" ${state.clusterName==="Bagru"?"selected":""}>Bagru</option><option value="Sanganer" ${state.clusterName==="Sanganer"?"selected":""}>Sanganer</option></select></div>
+            <div><label>${s.lblDye}</label><select onchange="state.dyeType=this.value;saveProgress();"><option value="Natural Indigo" ${state.dyeType==="Natural Indigo"?"selected":""}>Natural Indigo</option><option value="Natural Madder" ${state.dyeType==="Natural Madder"?"selected":""}>Natural Madder</option><option value="Synthetic" ${state.dyeType==="Synthetic"?"selected":""}>Synthetic</option></select></div>
+            <div><label>${s.lblWorkshop}</label><input value="${state.workshopName}" oninput="state.workshopName=this.value;saveProgress();"/></div>
+            <div><label>${s.lblMeters}</label><input type="number" min="1" value="${state.fabricMeters}" oninput="state.fabricMeters=Number(this.value)||1;saveProgress();"/></div>
+          </div>`;
+    } else if (s.type === "fuel") {
+      area.innerHTML = `<p><strong>${s.q}</strong></p>
+          <div class="grid-2">
+            <div><label>${s.lblWood}</label><input type="number" min="0" value="${state.firewoodKg}" oninput="state.firewoodKg=Number(this.value)||0;saveProgress();"/></div>
+            <div><label>${s.lblOther}</label><select onchange="state.otherFuelType=this.value;saveProgress();"><option value="None" ${state.otherFuelType==="None"?"selected":""}>None</option><option value="Coal" ${state.otherFuelType==="Coal"?"selected":""}>Coal</option><option value="Diesel" ${state.otherFuelType==="Diesel"?"selected":""}>Diesel</option></select></div>
+            <div><label>${s.lblOtherKg}</label><input type="number" min="0" value="${state.otherFuelKg}" oninput="state.otherFuelKg=Number(this.value)||0;saveProgress();"/></div>
+          </div>`;
+    } else {
+      const billBlock = (s.key === "electricityKwh" || s.key === "wastewaterLiters")
+              ? `<div style="margin-top:0.85rem;">
+             <label>${t.billLbl}</label>
+             <input type="file" accept="image/*,.pdf" onchange="handleBillPick(this)" />
+             <div id="billNoteDisplay" class="status-note">${state.billFileName ? t.billSelected(state.billFileName) : ""}</div>
+           </div>`
+              : "";
+      area.innerHTML = `<p><strong>${s.q}</strong></p>
+          <input type="number" min="0" value="${state[s.key]}" oninput="state['${s.key}']=Number(this.value)||0;saveProgress();"/>
+          ${billBlock}`;
+    }
+    saveProgress();
+  }
+
+  function prevStep() {
+    if (state.step > 0) { state.step--; renderStep(); }
+  }
+
+  function skipStep() {
+    const s = d().steps[state.step];
+    if (s.type === "select" && s.opts && s.opts.length) state[s.key] = s.opts[s.opts.length - 1];
+    if (s.type === "number" && s.fallback !== undefined) state[s.key] = s.fallback;
+    nextStep();
+  }
+
+  async function nextStep() {
+    const total = d().steps.length;
+    if (state.step < total - 1) {
+      state.step++;
+      renderStep();
+      return;
+    }
+    const res = await fetch("/api/traces", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        clusterName: state.clusterName,
+        workshopName: `${state.workshopName} (${state.craft})`,
+        dyeType: state.dyeType,
+        fabricMeters: state.fabricMeters,
+        electricityKwh: state.electricityKwh,
+        firewoodKg: state.firewoodKg,
+        waterSource: state.waterSource,
+        otherFuelType: state.otherFuelType,
+        otherFuelKg: state.otherFuelKg,
+        wastewaterLiters: state.wastewaterLiters,
+        wastewaterFate: state.wastewaterFate,
+        wasteType: state.wasteType,
+        estimatedRun: true
+      })
+    });
+    const data = await res.json();
+    if (state.billFileName) {
+      data.billFileName = state.billFileName;
+    }
+    localStorage.setItem("chhapa_latest_result", JSON.stringify(data));
+    renderResultBox(data);
+    showTab("results");
+  }
+
+  function renderResultBox(r) {
+    const l = d().resLabels;
+    const summaryText = l.summaryBody ? l.summaryBody(r) : (r.guidanceSummary || "");
+    const billLine = r.billFileName
+            ? `<p class="status-note">${l.billPrefix}: ${r.billFileName}</p>`
+            : "";
+    document.getElementById("resultsContent").innerHTML = `
+        <div class="choices">
+          <div class="choice-btn"><strong>${l.co2}</strong><br/>${r.totalCo2Kg} kg</div>
+          <div class="choice-btn"><strong>${l.water}</strong><br/>${r.estimatedWaterLiters} L</div>
+          <div class="choice-btn"><strong>${l.ww}</strong><br/>${r.estimatedWastewaterLiters} L (${r.wastewaterFate})</div>
+          <div class="choice-btn"><strong>${l.pwr}</strong><br/>${r.electricityKwh} kWh · ${r.firewoodKg + r.otherFuelKg} kg</div>
+        </div>
+        <p style="margin-top:0.8rem;"><strong>${l.summaryPrefix}:</strong> ${summaryText}</p>
+        ${billLine}
+        <p><small>${l.rspcb}: ${r.rspcbCompliant ? l.yes : l.no} · ${l.gi}: ${r.giTagEligible ? l.yes : l.no} · ${l.rips}: ${r.rips2024Eligible ? l.yes : l.no}</small></p>`;
+  }
+
+  async function loadRecentLogs() {
+    const l = d().resLabels;
+    const saved = localStorage.getItem("chhapa_latest_result");
+    if (saved) renderResultBox(JSON.parse(saved));
+    const res = await fetch("/api/traces");
+    const items = await res.json();
+    const container = document.getElementById("recentLogs");
+    if (!items || items.length === 0) {
+      container.innerHTML = `<h4>${d().recentChecks}</h4><p>${d().noRecentLogs}</p>`;
+      return;
+    }
+    container.innerHTML = `<h4>${d().recentChecks}</h4>` +
+            items.slice(0, 5).map(x => `
+        <div class="log-item">
+          <strong>${x.workshopName || ""}</strong> · <span>${x.clusterName || ""}</span> · <span>${x.dyeType || ""}</span><br/>
+          <small>${l.co2}: <strong>${x.totalCo2Kg} kg</strong> · ${l.water}: <strong>${x.estimatedWaterLiters} L</strong> · ${l.ww}: <strong>${x.estimatedWastewaterLiters} L</strong></small>
+        </div>
+      `).join("");
+  }
+
+  const savedLang = localStorage.getItem("chhapa_lang");
+  if (savedLang && I18N[savedLang]) {
+    document.getElementById("langSelect").value = savedLang;
+  }
+  applyLanguage();
+</script>
+<script>
+  /* ===== Jaipur theme: fun box motion (purely visual, separate from app logic) =====
+     - Hover (mouse): boxes tilt in 3D toward the pointer
+     - Tap / click: the box does one full spin
+     - 🌀 button: turns all of this ON or OFF (remembered on this device)
+     Works for boxes created later too (results, tips) via event delegation. */
+  (function () {
+    var KEY = "chhapa_fun_motion";
+    var btn = document.getElementById("btnMotion");
+    var label = document.getElementById("motionState");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var on = saved === null ? !reduce : saved === "on";
+
+    function paint() {
+      document.body.classList.toggle("motion-off", !on);
+      if (btn) btn.setAttribute("aria-pressed", String(on));
+      if (label) label.textContent = on ? "ON" : "OFF";
+    }
+    paint();
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        on = !on;
+        try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {}
+        paint();
+      });
+    }
+
+    function box(target) {
+      return target && target.closest ? target.closest(".choice-btn") : null;
+    }
+
+    function reset(el) {
+      el.style.removeProperty("--rx");
+      el.style.removeProperty("--ry");
+      el.style.removeProperty("--sc");
+    }
+
+    document.addEventListener("pointermove", function (e) {
+      if (!on || e.pointerType !== "mouse") return;
+      var el = box(e.target);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty("--ry", (px * 16).toFixed(2) + "deg");
+      el.style.setProperty("--rx", (-py * 14).toFixed(2) + "deg");
+      el.style.setProperty("--sc", "1.03");
+    });
+
+    document.addEventListener("pointerout", function (e) {
+      var el = box(e.target);
+      if (el && !el.contains(e.relatedTarget)) reset(el);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!on) return;
+      var el = box(e.target);
+      if (!el) return;
+      reset(el);
+      el.classList.remove("spin");
+      void el.offsetWidth; /* restart the animation */
+      el.classList.add("spin");
+    });
+
+    document.addEventListener("animationend", function (e) {
+      if (e.animationName === "flip" && e.target.classList) e.target.classList.remove("spin");
+    });
+  })();
+
+</script>
+</body>
+</html>
